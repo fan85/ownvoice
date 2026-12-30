@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OwnVoice — Humanize AI Text &amp; Natural Essay Writer | Free Online Rewriter</title>
+<meta name="description" content="OwnVoice is a free online writing assistant that humanizes AI-style text, removes clichés, varies sentence rhythm and rewrites essays naturally in 13 languages. No sign-up.">
+<meta name="keywords" content="humanize ai text, ai text humanizer, make ai text sound human, natural essay writer, free online paraphrasing tool, text rewriter, essay rewriter, remove ai cliches, ai writing checker, sentence rhythm checker, paraphrase tool, magyar esszé író, ai szöveg átíró, természetes szöveg, szöveg emberiesítése, esszé ellenőrző">
+<meta name="author" content="OwnVoice">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#171224">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="canonical" href="https://fan85.github.io/ownvoice/">
+<meta property="og:url" content="https://fan85.github.io/ownvoice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnVoice">
+<meta property="og:title" content="OwnVoice — Humanize AI Text &amp; Natural Essay Writer">
+<meta property="og:description" content="A free multilingual writing assistant: remove AI clichés, vary sentence rhythm, polish your own text for a natural human voice — in 13 languages.">
+<meta property="og:image" content="https://fan85.github.io/ownvoice/assets/magic-quill-bg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OwnVoice — Humanize AI Text &amp; Natural Essay Writer">
+<meta name="twitter:description" content="Free online text rewriter: cliché checker, sentence-rhythm analysis and natural rewrites in your own voice, in 13 languages.">
+<meta name="twitter:image" content="https://fan85.github.io/ownvoice/assets/magic-quill-bg.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "OwnVoice",
+      "url": "https://fan85.github.io/ownvoice/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web browser",
+      "browserRequirements": "Requires JavaScript for the interactive editor; AI rewrites need your own API key.",
+      "description": "Free online writing assistant that humanizes AI-style text, removes clichés, analyses sentence rhythm and rewrites essays and letters naturally in 13 languages, in the author's own voice.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "inLanguage": ["en","hu","de","fr","es","it","pt","ro","hr","sk","cs","pl","nl"],
+      "featureList": ["Humanize AI-style text", "Cliché checker with click-to-replace suggestions", "Sentence rhythm analysis", "Essay and outline writer", "Voice sample matching", "Word .docx and Markdown export", "Browser extension"]
+    },
+    {
+      "@type": "WebSite",
+      "name": "OwnVoice",
+      "url": "https://fan85.github.io/ownvoice/",
+      "description": "Free online natural writing assistant — humanize AI text, remove clichés, rewrite essays in 13 languages."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is OwnVoice free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor, offline style analysis and Word/Markdown export are free in your browser. AI rewrites use your own API key from your chosen provider." } },
+        { "@type": "Question", "name": "Can OwnVoice make text undetectable to AI detectors?", "acceptedAnswer": { "@type": "Answer", "text": "No tool can guarantee that. AI detectors are fallible statistical systems that change over time. OwnVoice instead removes clichés, varies sentence rhythm and develops your text in your own voice, while preserving facts." } },
+        { "@type": "Question", "name": "Which languages does OwnVoice support?", "acceptedAnswer": { "@type": "Answer", "text": "Thirteen: Hungarian, English, German, French, Spanish, Italian, Portuguese, Romanian, Croatian, Slovak, Czech, Polish and Dutch." } },
+        { "@type": "Question", "name": "Is my text uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. OwnVoice itself has no server: your text and API key stay in your browser. Only when you press an AI button is the text sent directly to the provider you configured." } },
+        { "@type": "Question", "name": "Does OwnVoice write essays from nothing?", "acceptedAnswer": { "@type": "Answer", "text": "No. It polishes your own text and can turn your own outline notes into a draft. Where a personal example is missing, it leaves a bracketed placeholder instead of inventing facts." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#171224; --parchment:#fbf3dd; --parchment2:#fffdf4; --gold:#d4af37; --gold2:#b8912a;
+    --burgundy:#7a1f2b; --burgundy2:#9c3444; --muted:#8a7f68; --line:#ddcda3;
+    --danger:#b3261e; --ok:#3d6b35; --warn:#9a6a12; --radius:16px;
+    --shadow:0 18px 45px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    color:#efe6cf; font-size:15px; line-height:1.55; min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      linear-gradient(rgba(7,8,20,.68), rgba(7,8,20,.82) 55%, rgba(10,6,16,.9)),
+      url("assets/magic-quill-bg.jpg") center top / cover fixed no-repeat,
+      #0b0e1d;
+  }
+  a{color:var(--gold)}
+  button{font-family:inherit;cursor:pointer}
+  .topbar{
+    background:linear-gradient(180deg, rgba(20,14,34,.94), rgba(26,16,30,.9));
+    border-bottom:1px solid rgba(212,175,55,.55);
+    box-shadow:0 6px 24px rgba(0,0,0,.4);
+    padding:12px 22px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    position:sticky; top:0; z-index:50; backdrop-filter:blur(8px);
+  }
+  .logo{display:flex;align-items:center;gap:13px;margin-right:auto}
+  .seal{
+    width:48px;height:48px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 35% 30%, #b84a5c, #7a1f2b 62%, #54121e);
+    border:2px solid var(--gold);
+    box-shadow:0 0 0 3px rgba(212,175,55,.25), 0 6px 16px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .seal svg{width:27px;height:27px}
+  .logo h1,.logo-name{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:700;letter-spacing:.5px;color:#f6e8bf;text-shadow:0 0 18px rgba(212,175,55,.35)}
+  .logo p{margin:1px 0 0;font-size:12.5px;color:#cbbd97;font-style:italic;font-family:Georgia,serif}
+  .topbtn{background:rgba(251,243,221,.06);border:1px solid rgba(212,175,55,.45);color:#f0e3bd;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .topbtn:hover{background:rgba(212,175,55,.16);border-color:var(--gold)}
+  .topbtn.primary{background:linear-gradient(180deg,#8f2a3a,#6e1a28);border-color:#c98a5a;color:#ffeec9}
+  .topbtn.coffee{background:linear-gradient(180deg,#f3d97b,#d4af37);border-color:#ffe9a8;color:#33240a;box-shadow:0 4px 14px rgba(212,175,55,.35)}
+  .topbtn.coffee:hover{filter:brightness(1.07)}
+  .wrap{max-width:1440px;margin:0 auto;padding:24px 22px 30px}
+  .hero{text-align:center;margin:6px auto 20px;max-width:860px}
+  .hero .orn{color:var(--gold);letter-spacing:.5em;font-size:14px}
+  .hero h1,.hero h2{font-family:Georgia,"Times New Roman",serif;font-size:34px;margin:8px 0 6px;color:#f8ecc4;text-shadow:0 3px 20px rgba(0,0,0,.6)}
+  .hero p{margin:0;color:#d8c9a3;font-size:15.5px}
+  .disclaimer{
+    background:linear-gradient(180deg, rgba(251,243,221,.97), rgba(243,230,196,.97));
+    color:#4d3d16; border:1px solid var(--gold); border-radius:14px;
+    padding:13px 18px; font-size:13.5px; margin-bottom:18px; box-shadow:var(--shadow);
+  }
+  .disclaimer strong{color:#3d2b08}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{border:1px solid rgba(212,175,55,.5);background:rgba(20,14,34,.72);color:#d9c9a0;border-radius:999px;padding:10px 19px;font-size:14px;font-weight:700}
+  .tab.active{background:linear-gradient(180deg,#8f2a3a,#6e1a28);color:#ffeec9;border-color:var(--gold)}
+  .grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:18px;align-items:start}
+  @media(max-width:1020px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--parchment2),var(--parchment));
+    color:var(--ink); border:1px solid var(--gold); border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .card-pad{padding:19px 21px}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  label.flabel{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d1f;margin-bottom:6px}
+  select,input[type=text],input[type=password],input[type=url],textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;padding:10px 12px;outline:none}
+  select:focus,input:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.28)}
+  #titleInput{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:4px 2px 10px;margin-bottom:12px;background:transparent;color:#5b1420}
+  #titleInput:focus{box-shadow:none;border-color:var(--gold2)}
+  #editor{
+    font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:32px;min-height:352px;resize:vertical;border:1px solid #e8dcbc;border-radius:12px;
+    padding:12px 16px; color:#2c2417;
+    background-color:#fffdf6;
+    background-image:repeating-linear-gradient(transparent 0, transparent 31px, rgba(156,52,68,.09) 31px, rgba(156,52,68,.09) 32px);
+  }
+  #outlineInput{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.7;min-height:300px;resize:vertical;background:#fffdf6}
+  .statsbar{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:13px;color:var(--muted)}
+  .statsbar b{color:var(--ink)}
+  .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .btn{border:1px solid #cdbd8d;background:#fff;color:var(--ink);border-radius:10px;padding:10px 15px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+  .btn:hover{border-color:var(--gold2);background:#fdf7e3}
+  .btn.ai{background:linear-gradient(180deg,#8f2a3a,#6e1a28);border-color:#c98a5a;color:#ffeec9}
+  .btn.ai:hover{filter:brightness(1.1)}
+  .btn.gold{background:linear-gradient(180deg,#f3d97b,#d4af37);border-color:#a8842a;color:#33240a}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.small{padding:7px 11px;font-size:13px;border-radius:8px}
+  .customrow{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
+  .customrow input{flex:1;min-width:220px}
+  .side h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin:2px 0 4px;color:#5b1420}
+  .side .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .meter{margin-bottom:15px}
+  .meter-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:5px}
+  .badge{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
+  .badge.ok{background:#e4efdd;color:var(--ok)}
+  .badge.warn{background:#f9ecd2;color:var(--warn)}
+  .badge.bad{background:#fbe3e0;color:var(--danger)}
+  .badge.neutral{background:#ece7da;color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:#ece5d3;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
+  .meter p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .findings{list-style:none;margin:0;padding:0}
+  .findings li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:13.5px}
+  .findings .phrase{font-weight:800;color:var(--burgundy)}
+  .findings .sugg{color:#42543a}
+  .findings .apply{float:right}
+  .tips{list-style:none;margin:0;padding:0;font-size:13.5px}
+  .tips li{padding:8px 0 8px 22px;position:relative;border-bottom:1px dashed var(--line)}
+  .tips li:last-child{border-bottom:none}
+  .tips li::before{content:"✦";position:absolute;left:2px;color:var(--gold2)}
+  .previewbox{font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .previewbox mark{background:#f6dd8f;border-radius:3px;padding:0 2px}
+  .resultcard{margin-top:18px;border:1.5px solid var(--burgundy2);display:none}
+  .resultcard.show{display:block}
+  .result-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .result-head h3{font-family:Georgia,"Times New Roman",serif;margin:0;font-size:18px;color:#5b1420}
+  #resultText{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.7;white-space:pre-wrap;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:15px 17px;max-height:480px;overflow:auto}
+  .samplebox{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .samplebox textarea{min-height:96px;font-size:14px;line-height:1.6}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .donate{
+    margin-top:22px; border-radius:18px; overflow:hidden; border:1px solid var(--gold);
+    background:
+      linear-gradient(rgba(24,10,18,.78), rgba(24,10,18,.86)),
+      url("assets/magic-quill-bg.jpg") center 62% / cover no-repeat;
+    box-shadow:var(--shadow); text-align:center; padding:34px 24px 30px;
+  }
+  .donate .cup{font-size:44px;line-height:1}
+  .donate h3{font-family:Georgia,"Times New Roman",serif;font-size:27px;margin:10px 0 8px;color:#f8ecc4;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .donate p{margin:0 auto 18px;max-width:640px;color:#e6d7ae;font-size:15px}
+  .donate .bigbtn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16.5px;
+    background:linear-gradient(180deg,#f6dd8f,#d4af37); color:#33240a; border:1px solid #ffe9a8;
+    padding:14px 26px; border-radius:999px; box-shadow:0 8px 24px rgba(212,175,55,.4);
+  }
+  .donate .bigbtn:hover{filter:brightness(1.07)}
+  .donate .tiny{margin-top:12px;font-size:12.5px;color:#cbbd97}
+  .modal-overlay{position:fixed;inset:0;background:rgba(10,7,18,.66);display:none;align-items:flex-start;justify-content:center;z-index:100;overflow-y:auto;padding:26px 16px}
+  .modal-overlay.open{display:flex}
+  .modal{background:linear-gradient(180deg,var(--parchment2),var(--parchment));color:var(--ink);border:1px solid var(--gold);border-radius:16px;max-width:640px;width:100%;padding:24px 26px;box-shadow:var(--shadow)}
+  .modal h2{font-family:Georgia,"Times New Roman",serif;margin:0 0 4px;font-size:22px;color:#5b1420}
+  .modal .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .presetrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+  .preset.active{background:var(--burgundy);color:#ffeec9;border-color:var(--burgundy)}
+  .field{margin-bottom:13px}
+  .keyrow{display:flex;gap:8px}
+  .keyrow input{flex:1}
+  .secure-note{background:#eef3e6;border:1px solid #cfe0bd;border-radius:10px;padding:10px 13px;font-size:13px;color:#33482a;margin:14px 0}
+  .modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#241a12;color:#f6ecd2;padding:12px 20px;border-radius:11px;font-size:14px;z-index:200;transition:transform .35s ease;max-width:88vw;box-shadow:var(--shadow);border:1px solid var(--gold)}
+  .toast.show{transform:translate(-50%,0)}
+  .toast.err{background:var(--danger)}
+  .hidden{display:none!important}
+  .section-title{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a6d1f;margin:20px 0 10px}
+  .section-title:first-child{margin-top:0}
+  footer{max-width:1440px;margin:0 auto;padding:0 22px 42px;color:#bfae87;font-size:12.5px;text-align:center}
+  footer a{color:#e9d18a}
+  .logo-name{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:700;letter-spacing:.5px;color:#f6e8bf;text-shadow:0 0 18px rgba(212,175,55,.35)}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .seo{margin-top:22px}
+  .seo h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:#5b1420;margin:4px 0 10px}
+  .seo h3{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;color:#6e1a28;margin:18px 0 6px}
+  .seo p{margin:0 0 10px;font-size:14.5px;line-height:1.65}
+  .seo ul{margin:4px 0 10px;padding-left:20px;font-size:14.5px;line-height:1.65}
+  .seo details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 14px;margin-bottom:8px}
+  .seo summary{font-weight:700;cursor:pointer;font-size:14.5px;color:#5b1420}
+  .seo details p{margin:8px 0 2px}
+  .seolinks{font-size:12.5px;color:#bfae87;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M32 3 L50 30 C51 45 43 55 32 61 C21 55 13 45 14 30 Z" fill="#f3d97b" stroke="#8a6d1f" stroke-width="2"/><circle cx="32" cy="38" r="4.5" fill="#54121e"/><path d="M32 42 L32 58" stroke="#54121e" stroke-width="2.5"/></svg>
+    </div>
+    <div>
+      <span class="logo-name">OwnVoice</span>
+      <p>Write like yourself — in any language, with a little magic</p>
+    </div>
+  </div>
+  <button class="topbtn" id="btnSampleTop" type="button">🪶 Sample text</button>
+  <button class="topbtn" id="btnExportDocxTop" type="button">📄 Export Word (.docx)</button>
+  <a class="topbtn coffee" href="https://revolut.me/sziafanni" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  <button class="topbtn primary" id="btnSettings" type="button">⚙ API settings</button>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="orn">✦ ☾ ✦</div>
+    <h1>🪶 The Inkwell Atelier</h1>
+    <p>Your own ideas, polished into natural, cliché-free prose — guided by your own voice sample, in thirteen languages.</p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>An honest note:</strong> “undetectable” AI text does not exist, and this app never promises it.
+    Detectors produce fallible statistical guesses and they keep changing. The goal here is different:
+    starting from <em>your</em> thoughts and <em>your</em> voice sample, shaping text that is more concrete,
+    more rhythmic and free of templates — in short, better and more honest writing. For school or university work, your own work and the rules are what count.
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabWrite" type="button">✍️ Write &amp; polish</button>
+    <button class="tab" id="tabOutline" type="button">📝 From outline to text</button>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: editor -->
+    <div>
+      <section class="card card-pad" id="writePanel">
+        <div class="controls">
+          <div>
+            <label class="flabel" for="langSel">Text language</label>
+            <select id="langSel">
+              <option value="hu" selected>Hungarian (Magyar)</option>
+              <option value="en">English</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="fr">French (Français)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="it">Italian (Italiano)</option>
+              <option value="pt">Portuguese (Português)</option>
+              <option value="ro">Romanian (Română)</option>
+              <option value="hr">Croatian (Hrvatski)</option>
+              <option value="sk">Slovak (Slovenčina)</option>
+              <option value="cs">Czech (Čeština)</option>
+              <option value="pl">Polish (Polski)</option>
+              <option value="nl">Dutch (Nederlands)</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel" for="genreSel">Genre / purpose</label>
+            <select id="genreSel">
+              <option value="essay">Essay</option>
+              <option value="blog">Blog post</option>
+              <option value="web">Website copy</option>
+              <option value="letter-personal">Personal letter / message</option>
+              <option value="letter-formal" selected>Formal letter / email</option>
+              <option value="academic">Academic paper</option>
+              <option value="newsletter">Newsletter</option>
+              <option value="application">Application / cover letter</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel" for="toneSel">Tone</label>
+            <select id="toneSel">
+              <option value="auto" selected>Match my voice sample</option>
+              <option value="formal">Formal</option>
+              <option value="neutral">Neutral &amp; factual</option>
+              <option value="friendly">Friendly</option>
+              <option value="personal">Personal &amp; direct</option>
+              <option value="academic">Academic</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="text" id="titleInput" placeholder="Title…" autocomplete="off">
+        <textarea id="editor" placeholder="Write your text here — in Hungarian, English or any other language. The panel on the right instantly analyses sentence rhythm, clichés, filler words and repeated sentence openings. No key needed for that." spellcheck="true"></textarea>
+
+        <div class="statsbar">
+          <span>Words: <b id="stWords">0</b></span>
+          <span>Sentences: <b id="stSent">0</b></span>
+          <span>Paragraphs: <b id="stPara">0</b></span>
+          <span>Avg. sentence: <b id="stAvg">0</b> words</span>
+          <span>Reading time ≈ <b id="stRead">0</b> min</span>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn ai" id="btnRewrite" type="button">✦ Natural rewrite (AI)</button>
+          <button class="btn ai" id="btnDeCliche" type="button">✦ Remove clichés</button>
+          <button class="btn" id="btnRhythm" type="button">🎵 Vary the rhythm (AI)</button>
+          <button class="btn" id="btnSimplify" type="button">Simplify (AI)</button>
+          <button class="btn gold" id="btnOfflineFix" type="button">🧹 Quick offline clean-up</button>
+          <button class="btn" id="btnClear" type="button">Clear</button>
+        </div>
+        <div class="customrow">
+          <input type="text" id="customInstr" placeholder="Your own instruction for the AI, e.g. “make it firmer, but stay polite”">
+          <button class="btn" id="btnCustom" type="button">Run</button>
+        </div>
+        <p class="hint">The AI buttons need your own API key (top right). The offline analysis and clean-up work without any key.</p>
+
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn" id="btnExportDocx" type="button">📄 Export as Word (.docx)</button>
+          <button class="btn" id="btnExportMd" type="button">Export as Markdown (.md)</button>
+        </div>
+
+        <div class="card resultcard card-pad" id="resultCard" style="box-shadow:none">
+          <div class="result-head">
+            <h3>Rewrite suggestion</h3>
+            <span class="badge neutral" id="resultMeta"></span>
+            <span style="flex:1"></span>
+            <button class="btn small" id="btnCopyResult" type="button">Copy</button>
+            <button class="btn small ai" id="btnApplyResult" type="button">Replace text</button>
+            <button class="btn small" id="btnCloseResult" type="button">Close</button>
+          </div>
+          <div id="resultText"></div>
+          <p class="hint" style="margin-top:9px">Always read it through before accepting: check that meaning, names, numbers and quotations still match.</p>
+        </div>
+      </section>
+
+      <section class="card card-pad hidden" id="outlinePanel">
+        <label class="flabel" for="outlineTitle">Outline title (optional)</label>
+        <input type="text" id="outlineTitle" placeholder="E.g. Why the community square went quiet this summer">
+        <div style="height:10px"></div>
+        <label class="flabel" for="outlineInput">Your notes and points — your own ideas</label>
+        <textarea id="outlineInput" placeholder="One thought, observation or fact per line. E.g.:
+— the square is empty in the morning heat
+— students in the afternoon, older neighbours at dusk
+— no shady bench, no water fountain
+— personal example: last month we sat there and talked for ages"></textarea>
+        <p class="hint">
+          The AI turns <strong>your</strong> notes into flowing prose. Where a personal example belongs but is missing,
+          it leaves a bracketed reminder (e.g. <em>[your own example here]</em>) instead of inventing facts for you.
+        </p>
+        <div class="toolbar">
+          <button class="btn ai" id="btnOutlineAI" type="button">✦ Draft from my outline (AI)</button>
+          <button class="btn" id="btnOutlineOffline" type="button">Structured outline (offline)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: analysis -->
+    <aside class="card card-pad side">
+      <h2>Style analysis 🔮</h2>
+      <p class="sub">Runs instantly, offline — not a “detector score”, but concrete signals about your text.</p>
+
+      <div class="section-title">Sentence rhythm</div>
+      <div class="meter">
+        <div class="meter-head"><b>Variety</b><span class="badge neutral" id="rhythmBadge">—</span></div>
+        <div class="bar"><i id="rhythmBar" style="width:0%;background:var(--gold)"></i></div>
+        <p id="rhythmDesc">Write a few sentences and I will measure how your sentence lengths alternate.</p>
+      </div>
+
+      <div class="section-title">Templates &amp; filler words</div>
+      <div class="meter">
+        <div class="meter-head"><b>Clichés found</b><span class="badge neutral" id="clicheBadge">—</span></div>
+        <div class="bar"><i id="clicheBar" style="width:0%;background:var(--burgundy2)"></i></div>
+        <p id="clicheDesc">Phrases so common that almost every template or machine-written text uses them identically.</p>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><b>Filler words</b><span class="badge neutral" id="fillerBadge">—</span></div>
+        <p id="fillerDesc" style="margin-top:2px">E.g. “basically”, “actually”, “gyakorlatilag” — how often they appear tells you how much air your text needs.</p>
+      </div>
+
+      <div class="section-title">Repetition &amp; vocabulary</div>
+      <div class="meter">
+        <div class="meter-head"><b>Sentence openings</b><span class="badge neutral" id="starterBadge">—</span></div>
+        <p id="starterDesc" style="margin-top:2px">Sentences starting with the same word.</p>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><b>Vocabulary variety</b><span class="badge neutral" id="vocabBadge">—</span></div>
+        <div class="bar"><i id="vocabBar" style="width:0%;background:#5c7a4a"></i></div>
+        <p id="vocabDesc" style="margin-top:5px">Share of distinct words among all words.</p>
+      </div>
+
+      <div class="section-title">Findings (click to replace)</div>
+      <ul class="findings" id="findingsList"><li style="color:var(--muted)">No findings yet.</li></ul>
+
+      <div class="section-title">Suggestions</div>
+      <ul class="tips" id="tipsList"><li>Write at least a few sentences for a more personal signal.</li></ul>
+
+      <div class="section-title">Highlighted text</div>
+      <div class="previewbox" id="previewBox">Clichés will be highlighted here in yellow.</div>
+
+      <div class="samplebox">
+        <label class="flabel" for="sampleInput">Your voice sample</label>
+        <textarea id="sampleInput" placeholder="Paste a text you wrote yourself (an old letter, blog post, essay). AI rewrites will follow its rhythm and tone."></textarea>
+        <p class="hint" id="sampleStats">No voice sample yet — rewrites will follow the selected tone.</p>
+        <button class="btn small" id="btnSaveSample" type="button" style="margin-top:6px">Save voice sample</button>
+      </div>
+    </aside>
+  </div>
+
+  
+  <!-- SEO / ABOUT -->
+  <section class="card card-pad seo" id="about">
+    <div class="section-title">About OwnVoice</div>
+    <h2>Free online assistant for natural, human-sounding writing</h2>
+    <p><strong>OwnVoice</strong> is a free, browser-based writing assistant for anyone who wants text that sounds
+    like a real person wrote it — not like a template. It helps you <strong>humanize AI-style text</strong>,
+    <strong>remove clichés</strong>, vary your sentence rhythm and rewrite essays, letters and web copy in a
+    natural voice, in <strong>13 languages</strong> including Hungarian and English. No account, no uploads:
+    everything runs in your browser.</p>
+
+    <h3>Humanize AI text — honestly</h3>
+    <p>Generic AI writing has tell-tale fingerprints: stock phrases such as “it is important to note”,
+    “in today’s fast-paced world” or “plays a crucial role”, endless connectors like “furthermore / moreover”,
+    and sentences that are all exactly the same length. OwnVoice finds those patterns in your draft, explains
+    them, and — with your own API key — rewrites the passage with varied rhythm, concrete verbs and your own
+    wording habits. It preserves every fact, number and name, and invents nothing. No tool can guarantee a
+    result with AI detectors (they are fallible statistical systems), and OwnVoice never tries to trick them:
+    the goal is genuinely better, more authentic prose.</p>
+
+    <h3>Essay &amp; text rewriter in 13 languages</h3>
+    <ul>
+      <li><strong>Languages:</strong> Hungarian (magyar), English, German, French, Spanish, Italian, Portuguese, Romanian, Croatian, Slovak, Czech, Polish, Dutch — with per-language cliché and filler-word lists.</li>
+      <li><strong>Genres:</strong> essays, blog posts, website copy, personal and formal letters, academic texts, newsletters, applications and cover letters.</li>
+      <li><strong>Outline to text:</strong> turn your own bullet notes into a flowing draft; where a personal example is missing, a bracketed placeholder reminds you to add it — facts are never invented for you.</li>
+    </ul>
+
+    <h3>Offline cliché checker &amp; sentence-rhythm analysis</h3>
+    <p>Even without any API key you get instant feedback: sentence-length variety, cliché and filler-word counts
+    (gyakorlatilag, basically, really…), repeated sentence openings, vocabulary variety and concrete suggestions.
+    The one-click offline clean-up removes the most obvious template phrases, and you can export the result as a
+    <strong>Word (.docx)</strong> or Markdown file.</p>
+
+    <h3>Your voice sample, browser extension &amp; privacy</h3>
+    <p>Paste a text you wrote yourself and OwnVoice treats it as your <strong>voice sample</strong>: AI rewrites then
+    follow its rhythm and tone instead of a generic style. A Chrome/Edge <strong>browser extension</strong> brings the
+    same checks to any web page — select text, right-click “Polish with OwnVoice”. Privacy-first by design: there is
+    no OwnVoice server, your text and key stay in your browser, and text is sent only to the AI provider you choose,
+    only when you press an AI button. Prefer to support development?
+    <a href="https://revolut.me/sziafanni" target="_blank" rel="noopener">Buy the author a coffee on Revolut (@sziafanni)</a>.</p>
+
+    <h3 id="faq">Frequently asked questions</h3>
+    <details><summary>Is OwnVoice free?</summary><p>Yes — the editor, offline analysis, clean-up and Word/Markdown export are free and run in your browser. AI rewrites use your own API key, so any provider cost is yours and usually tiny.</p></details>
+    <details><summary>Can it make text “undetectable” to AI detectors?</summary><p>No — and be wary of anyone who promises that. Detectors guess statistically and err both ways. OwnVoice focuses on real quality: concrete wording, varied rhythm, no stock phrases, your own voice.</p></details>
+    <details><summary>Which languages are supported?</summary><p>Hungarian, English, German, French, Spanish, Italian, Portuguese, Romanian, Croatian, Slovak, Czech, Polish and Dutch. The interface is in English; your text can be in any of them.</p></details>
+    <details><summary>Is my text uploaded anywhere?</summary><p>Not to OwnVoice — there is no server. Your text and API key live in your browser’s local storage. Only if you use an AI button is the text sent directly from your browser to the provider you configured (OpenAI, Groq, OpenRouter, Gemini, Anthropic or a compatible endpoint).</p></details>
+    <details><summary>Does it write essays from nothing?</summary><p>No. It polishes drafts you wrote and can expand your own outline notes into a draft, leaving bracketed reminders for personal examples instead of inventing facts — so the thinking stays yours.</p></details>
+  </section>
+
+  <!-- DONATE / COFFEE -->
+  <section class="donate" id="donate">
+    <div class="cup">☕</div>
+    <h3>Enjoyed writing with OwnVoice?</h3>
+    <p>If this little magical quill helped your words sound more like <em>you</em>, consider buying the author a coffee.
+       Every cup keeps the ink flowing. You can send one instantly via Revolut to <strong>@sziafanni</strong> — thank you! 🪶</p>
+    <a class="bigbtn" href="https://revolut.me/sziafanni" target="_blank" rel="noopener">☕ Buy me a coffee on Revolut · @sziafanni</a>
+    <div class="tiny">Opens the author’s Revolut profile (revolut.me/sziafanni) in a new tab.</div>
+  </section>
+
+  <noscript>
+    <section class="card card-pad seo">
+      <h2>OwnVoice — free natural writing assistant</h2>
+      <p>OwnVoice humanizes AI-style text, removes clichés, analyses sentence rhythm and rewrites essays and letters
+      naturally in 13 languages (Hungarian, English, German, French, Spanish, Italian, Portuguese, Romanian, Croatian,
+      Slovak, Czech, Polish, Dutch). It runs entirely in your browser, works offline for analysis, exports to Word
+      (.docx), and offers a Chrome/Edge browser extension. Please enable JavaScript to use the interactive editor.</p>
+    </section>
+  </noscript>
+</main>
+
+<footer>
+  OwnVoice — your text and API key stay in this browser (localStorage) and go only to the provider you choose, only when you ask.
+  Nothing is sent to any other server. Don’t share confidential text with a provider you don’t trust.<br>
+  <a href="https://revolut.me/sziafanni" target="_blank" rel="noopener">☕ Buy the author a coffee — Revolut @sziafanni</a>
+</footer>
+
+<!-- API MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="API settings">
+    <h2>⚙ API settings</h2>
+    <p class="sub">Add your own key. Supported: OpenAI, Groq, OpenRouter, Gemini (OpenAI-compatible endpoint), Anthropic (Claude), or any OpenAI-compatible endpoint.</p>
+
+    <label class="flabel">Provider</label>
+    <div class="presetrow" id="presetRow">
+      <button type="button" class="preset" data-preset="openai">OpenAI</button>
+      <button type="button" class="preset" data-preset="groq">Groq</button>
+      <button type="button" class="preset" data-preset="openrouter">OpenRouter</button>
+      <button type="button" class="preset" data-preset="gemini">Gemini</button>
+      <button type="button" class="preset" data-preset="anthropic">Anthropic</button>
+      <button type="button" class="preset" data-preset="custom">Custom</button>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="apiBase">Endpoint (Base URL)</label>
+      <input type="url" id="apiBase" placeholder="https://api.openai.com/v1">
+    </div>
+    <div class="field">
+      <label class="flabel" for="apiModel">Model</label>
+      <input type="text" id="apiModel" placeholder="gpt-4o-mini">
+    </div>
+    <div class="field">
+      <label class="flabel" for="apiKey">API key</label>
+      <div class="keyrow">
+        <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off">
+        <button type="button" class="btn small" id="btnToggleKey">Show</button>
+      </div>
+    </div>
+
+    <div class="secure-note">🔒 The key lives only in this browser (localStorage) and is sent only to the endpoint above, directly from your browser. Nowhere else. On a shared machine, use “Delete key” when you’re done.</div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn ai" id="btnSaveSettings">Save</button>
+      <button type="button" class="btn" id="btnTestConn">Test connection</button>
+      <button type="button" class="btn" id="btnClearKey">Delete key</button>
+      <button type="button" class="btn" id="btnCloseSettings">Close</button>
+    </div>
+    <p class="hint" id="connResult" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= Data: clichés & fillers per language ================= */
+/* [phrase, safe replacement ("" = better deleted/rephrased), note] */
+const CLICHES = {
+  hu: [
+    ["fontos megemlíteni", "érdemes megjegyezni:", "Formulaic opener; often you can just get to the point."],
+    ["fontos megjegyezni", "érdemes megjegyezni:", "Formulaic opener."],
+    ["ki kell emelni", "különösen:", "A frequent machine phrase."],
+    ["hangsúlyozni kell", "hangsúlyos:", "A frequent machine phrase."],
+    ["napjainkban", "ma", "Worn-out time marker."],
+    ["a mai modern világban", "ma", "AI cliché."],
+    ["a mai világban", "ma", "Worn-out phrase."],
+    ["számos előnnyel jár", "több előnye is van", "Template."],
+    ["elengedhetetlen", "", "Generic intensifier; be specific instead."],
+    ["kulcsfontosságú", "", "AI-favourite adjective."],
+    ["összességében", "", "Formulaic closer; often deletable."],
+    ["végső soron", "", "Formulaic closer."],
+    ["mindemellett", "emellett", ""],
+    ["továbbá", "emellett", "Stacked-connector filler."],
+    ["azonban fontos", "azonban", ""],
+    ["játékváltó", "", "Marketing / AI cliché."],
+    ["jelentős lépést jelent", "", "Empty intensifier."],
+    ["a legjobb gyakorlatok", "a bevett módszerek", "Template."],
+    ["folyamatosan fejlődő", "", "Content-free stock adjective."],
+    ["robosztus", "", "Trendy AI word in Hungarian texts too."],
+    ["zökkenőmentes", "", "Frequent filler adjective."]
+  ],
+  en: [
+    ["it is important to note", "note:", "Classic AI opener filler."],
+    ["it's important to note", "note:", ""],
+    ["in today's fast-paced world", "today,", "AI cliché."],
+    ["in the modern world", "today", ""],
+    ["plays a crucial role", "matters", "Overused AI phrase."],
+    ["play a crucial role", "matter", ""],
+    ["crucial role", "key part", ""],
+    ["delve into", "look at", "Signature AI verb."],
+    ["delve", "explore", "Signature AI verb."],
+    ["tapestry", "", "Overused metaphor word."],
+    ["landscape", "", "Often a vague filler metaphor."],
+    ["furthermore", "also", "Stacked connector."],
+    ["moreover", "also", "Stacked connector."],
+    ["in conclusion", "", "Formulaic closer; often deletable."],
+    ["when it comes to", "for", ""],
+    ["a wide range of", "many", ""],
+    ["various aspects", "several parts", ""],
+    ["game-changer", "", "Hype cliché."],
+    ["boasts", "has", "AI-favourite verb."],
+    ["showcase", "show", "AI-favourite verb."],
+    ["underscore", "stress", ""],
+    ["pivotal", "key", "Overused adjective."],
+    ["in summary", "", "Formulaic closer."]
+  ],
+  de: [
+    ["es ist wichtig zu erwähnen", "zu beachten ist:", "Stock AI phrase."],
+    ["in der heutigen schnelllebigen Welt", "heute", "AI cliché."],
+    ["in der modernen Welt", "heute", ""],
+    ["spielt eine entscheidende Rolle", "ist entscheidend", "Overused."],
+    ["darüber hinaus", "außerdem", ""],
+    ["zusammenfassend", "", "Formulaic closer."],
+    ["eine Vielzahl von", "viele", ""],
+    ["nahtlos", "", "AI-favourite word."],
+    ["transformativ", "", "Hype word."],
+    ["im Wesentlichen", "", "Filler."],
+    ["es lässt sich festhalten", "kurz:", ""]
+  ],
+  fr: [
+    ["il est important de noter", "à noter :", "Classic AI formula."],
+    ["dans le monde moderne d'aujourd'hui", "aujourd'hui", "AI cliché."],
+    ["dans le monde actuel", "aujourd'hui", ""],
+    ["joue un rôle crucial", "compte beaucoup", "Overused."],
+    ["de plus", "aussi", ""],
+    ["en conclusion", "", "Formulaic, often superfluous closer."],
+    ["un large éventail", "beaucoup de", ""],
+    ["crucial", "essentiel", ""],
+    ["en résumé", "", ""]
+  ],
+  es: [
+    ["cabe destacar", "cabe señalar:", "Typical AI phrase."],
+    ["en el mundo actual", "hoy", ""],
+    ["en el mundo moderno", "hoy", "Cliché."],
+    ["juega un papel crucial", "es clave", "Overused."],
+    ["en conclusión", "", "Formulaic closer."],
+    ["además", "también", ""],
+    ["una amplia gama de", "muchos", ""],
+    ["fundamental", "clave", ""]
+  ],
+  it: [
+    ["è importante sottolineare", "da notare:", "Typical AI phrase."],
+    ["nel mondo di oggi", "oggi", ""],
+    ["nel mondo moderno", "oggi", ""],
+    ["svolge un ruolo cruciale", "conta molto", "Overused."],
+    ["in conclusione", "", "Formulaic closer."],
+    ["inoltre", "anche", ""],
+    ["un'ampia gamma di", "molti", ""]
+  ],
+  pt: [
+    ["é importante notar", "note-se:", "Typical AI phrase."],
+    ["no mundo de hoje", "hoje", ""],
+    ["no mundo atual", "hoje", ""],
+    ["desempenha um papel crucial", "é essencial", "Overused."],
+    ["em conclusão", "", "Formulaic closer."],
+    ["além disso", "também", ""],
+    ["uma ampla gama de", "muitos", ""]
+  ],
+  ro: [
+    ["este important de menționat", "de remarcat:", "Typical AI formula."],
+    ["în lumea de astăzi", "astăzi", ""],
+    ["în lumea modernă", "azi", ""],
+    ["joacă un rol crucial", "contează mult", "Overused."],
+    ["în concluzie", "", "Formulaic closer."],
+    ["mai mult", "de asemenea", ""],
+    ["o gamă largă de", "multe", ""]
+  ]
+};
+const FILLERS = {
+  hu: ["gyakorlatilag","alapvetően","tulajdonképpen","szóval","tehát","hát","ugye","értelemszerűen","természetesen"],
+  en: ["basically","actually","just","really","very","simply","literally","of course"],
+  de: ["eigentlich","grundsätzlich","im Grunde","praktisch","natürlich"],
+  fr: ["en fait","véritablement","concrètement","bien sûr"],
+  es: ["básicamente","en realidad","prácticamente","por supuesto"],
+  it: ["fondamentalmente","in pratica","naturalmente","davvero"],
+  pt: ["basicamente","na verdade","praticamente","naturalmente"],
+  ro: ["în esență","practic","naturalmente","într-adevăr"]
+};
+const LANG_NAMES = {hu:"Hungarian",en:"English",de:"German",fr:"French",es:"Spanish",it:"Italian",pt:"Portuguese",ro:"Romanian",hr:"Croatian",sk:"Slovak",cs:"Czech",pl:"Polish",nl:"Dutch"};
+const GENRE_EN = {"essay":"essay","blog":"blog post","web":"website copy","letter-personal":"personal letter","letter-formal":"formal letter / email","academic":"academic text","newsletter":"newsletter","application":"application / cover letter"};
+
+const PRESETS = {
+  openai:     {label:"OpenAI",     protocol:"openai",    base:"https://api.openai.com/v1", model:"gpt-4o-mini"},
+  groq:       {label:"Groq",       protocol:"openai",    base:"https://api.groq.com/openai/v1", model:"llama-3.3-70b-versatile"},
+  openrouter: {label:"OpenRouter", protocol:"openai",    base:"https://openrouter.ai/api/v1", model:"openai/gpt-4o-mini"},
+  gemini:     {label:"Gemini",     protocol:"openai",    base:"https://generativelanguage.googleapis.com/v1beta/openai", model:"gemini-2.0-flash"},
+  anthropic:  {label:"Anthropic",  protocol:"anthropic", base:"https://api.anthropic.com/v1", model:"claude-sonnet-4-5"},
+  custom:     {label:"Custom",     protocol:"openai",    base:"", model:""}
+};
+
+/* ================= Helpers ================= */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+let toastTimer = null;
+function toast(msg, isErr){
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = "toast"; }, 3600);
+}
+function normWord(w){ return w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,""); }
+function splitSentences(text){
+  return text.replace(/\s+/g," ").split(/(?<=[.!?…])\s+/).map(s => s.trim()).filter(Boolean);
+}
+function wordsOf(text){ return (text.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []); }
+
+/* ================= State & persistence ================= */
+let settings = {preset:"groq", protocol:"openai", base:PRESETS.groq.base, model:PRESETS.groq.model, key:""};
+try { const s = JSON.parse(localStorage.getItem("ov_settings") || localStorage.getItem("sh_settings")); if(s) { settings = Object.assign(settings, s); if(s.preset) settings.preset = s.preset; } } catch(e){}
+function saveSettings(){ localStorage.setItem("ov_settings", JSON.stringify(settings)); }
+
+let sampleText = localStorage.getItem("ov_sample") || localStorage.getItem("sh_sample") || "";
+function persistDoc(){
+  localStorage.setItem("ov_doc", JSON.stringify({
+    title:$("titleInput").value, text:$("editor").value,
+    lang:$("langSel").value, genre:$("genreSel").value, tone:$("toneSel").value,
+    outlineTitle:$("outlineTitle").value, outline:$("outlineInput").value
+  }));
+}
+
+/* ================= Analysis ================= */
+function analyse(){
+  const text = $("editor").value;
+  const lang = $("langSel").value;
+  const words = wordsOf(text);
+  const sentences = splitSentences(text);
+  const paras = text.split(/\n\s*\n/).filter(p => p.trim());
+  const sentLens = sentences.map(s => wordsOf(s).length).filter(n => n > 0);
+  const avg = sentLens.length ? sentLens.reduce((a,b)=>a+b,0)/sentLens.length : 0;
+  const sd = sentLens.length > 1 ? Math.sqrt(sentLens.reduce((a,b)=>a+Math.pow(b-avg,2),0)/sentLens.length) : 0;
+  const cv = avg > 0 ? sd/avg : 0;
+
+  $("stWords").textContent = words.length;
+  $("stSent").textContent = sentences.length;
+  $("stPara").textContent = paras.length;
+  $("stAvg").textContent = Math.round(avg);
+  $("stRead").textContent = words.length ? Math.max(1, Math.round(words.length/180)) : 0;
+
+  const rb = $("rhythmBadge"), rbar = $("rhythmBar"), rdesc = $("rhythmDesc");
+  if(sentLens.length < 3){
+    rb.className = "badge neutral"; rb.textContent = "—";
+    rbar.style.width = "0%";
+    rdesc.textContent = "Write at least 3 sentences and I will measure how your sentence lengths alternate.";
+  } else {
+    const pct = Math.min(100, Math.round(cv*160));
+    rbar.style.width = pct + "%";
+    if(cv < 0.22){ rb.className="badge bad"; rb.textContent="very uniform";
+      rbar.style.background="var(--danger)";
+      rdesc.textContent = "Your sentences are almost the same length (average " + Math.round(avg) + " words, spread " + sd.toFixed(1) + "). That is the most machine-like pattern of all: a short, punchy sentence here, a longer woven one there breaks the spell.";
+    } else if(cv < 0.42){ rb.className="badge warn"; rb.textContent="somewhat varied";
+      rbar.style.background="var(--gold2)";
+      rdesc.textContent = "There is some alternation (average " + Math.round(avg) + " words, spread " + sd.toFixed(1) + "), but one or two short sentences — or a longer digression — would strengthen it.";
+    } else { rb.className="badge ok"; rb.textContent="varied";
+      rbar.style.background="var(--ok)";
+      rdesc.textContent = "A natural rhythm: sentence lengths alternate beautifully (average " + Math.round(avg) + " words, spread " + sd.toFixed(1) + ").";
+    }
+  }
+
+  const dict = CLICHES[lang] || CLICHES.en;
+  const found = [];
+  dict.forEach(([p,r,note]) => {
+    const m = text.match(new RegExp(escRe(p), "gi"));
+    if(m) found.push({phrase:p, replacement:r, note:note||"", count:m.length});
+  });
+  const clicheCount = found.reduce((a,f)=>a+f.count,0);
+  const cb = $("clicheBadge"), cbar = $("clicheBar");
+  cbar.style.width = Math.min(100, clicheCount*16) + "%";
+  if(clicheCount === 0){ cb.className="badge ok"; cb.textContent="0 found"; }
+  else if(clicheCount <= 2){ cb.className="badge warn"; cb.textContent=clicheCount + (clicheCount===1?" found":" found"); }
+  else { cb.className="badge bad"; cb.textContent=clicheCount + " found"; }
+
+  const fillers = FILLERS[lang] || FILLERS.en;
+  let fillerTotal = 0; const fillerFound = [];
+  const normWords = words.map(normWord);
+  fillers.forEach(f => {
+    const c = normWords.filter(w => w === normWord(f)).length;
+    if(c){ fillerTotal += c; fillerFound.push(f + " ×" + c); }
+  });
+  const fb = $("fillerBadge");
+  if(fillerTotal === 0){ fb.className="badge ok"; fb.textContent="rare"; }
+  else if(fillerTotal <= 3){ fb.className="badge warn"; fb.textContent=fillerTotal; }
+  else { fb.className="badge bad"; fb.textContent=fillerTotal; }
+  $("fillerDesc").textContent = fillerFound.length
+    ? "Found: " + fillerFound.join(", ") + ". Once or twice they are natural; in bulk they make the text feel airy and hesitant."
+    : "No common filler word appeared.";
+
+  const starters = {};
+  sentences.forEach(s => {
+    const w = wordsOf(s)[0];
+    if(w){ const k = normWord(w); if(k.length > 1) starters[k] = (starters[k]||0)+1; }
+  });
+  const repStarters = Object.entries(starters).filter(([,c]) => c >= 3).sort((a,b)=>b[1]-a[1]);
+  const sb = $("starterBadge");
+  if(repStarters.length === 0){ sb.className="badge ok"; sb.textContent="colourful"; $("starterDesc").textContent="No word opens three or more of your sentences."; }
+  else { sb.className="badge warn"; sb.textContent=repStarters.length + " repeated";
+    $("starterDesc").textContent = repStarters.map(([w,c]) => "“" + w + "” ×" + c).join(", ") + " — try rephrasing some openings (a different connector, a subordinate clause, or inverted word order)."; }
+
+  const uniq = new Set(normWords.filter(Boolean));
+  const ratio = words.length ? uniq.size/words.length : 0;
+  const vb = $("vocabBadge"), vbar = $("vocabBar");
+  vbar.style.width = Math.round(ratio*100) + "%";
+  vb.textContent = Math.round(ratio*100) + "%";
+  vb.className = "badge " + (words.length < 30 ? "neutral" : ratio > 0.55 ? "ok" : ratio > 0.4 ? "warn" : "bad");
+
+  const list = $("findingsList");
+  if(found.length === 0){
+    list.innerHTML = '<li style="color:var(--muted)">No template phrases found in this language set. For languages without a built-in list the AI rewrite handles the full text.</li>';
+  } else {
+    list.innerHTML = "";
+    found.forEach(f => {
+      const li = document.createElement("li");
+      let inner = '<span class="phrase">“' + esc(f.phrase) + '”</span> ×' + f.count;
+      if(f.note) inner += '<br><span style="color:var(--muted)">' + esc(f.note) + '</span>';
+      if(f.replacement) inner += '<br><span class="sugg">Suggested swap: “' + esc(f.replacement) + '”</span>';
+      li.innerHTML = inner;
+      if(f.replacement){
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn small apply"; btn.textContent = "Replace";
+        btn.addEventListener("click", () => applyReplacement(f.phrase, f.replacement));
+        li.appendChild(btn);
+      }
+      list.appendChild(li);
+    });
+  }
+
+  let previewHtml = esc(text);
+  found.forEach(f => {
+    previewHtml = previewHtml.replace(new RegExp(escRe(esc(f.phrase)), "gi"), m => "<mark>" + m + "</mark>");
+  });
+  $("previewBox").innerHTML = text.trim() ? previewHtml : "Clichés will be highlighted here in yellow.";
+
+  const tips = [];
+  if(words.length >= 40){
+    if(cv < 0.3 && sentLens.length >= 4) tips.push("Your sentence lengths are strikingly even. Try a 3–5 word sentence at a paragraph’s end, and a longer, comma-woven one in the middle.");
+    if(clicheCount > 0) tips.push("The clichés (" + found.map(f=>"“"+f.phrase+"”").join(", ") + ") are the most tell-tale machine traces. Delete or rephrase them — most can go without the text losing anything.");
+    const longest = Math.max.apply(null, sentLens.concat([0]));
+    if(longest > 38) tips.push("Your longest sentence has " + longest + " words. Two thoughts are probably hiding in it — a full stop and a fresh start would lighten it.");
+    if(repStarters.length) tips.push("“" + repStarters[0][0] + "” opens a sentence " + repStarters[0][1] + " times. Inverted word order or a subordinate clause breaks the mechanical row.");
+    if(fillerTotal >= 4) tips.push("Quite a few filler words (" + fillerFound.join(", ") + "). Most can simply be dropped — the sentence usually comes out stronger.");
+    if(ratio > 0 && ratio < 0.38 && words.length > 120) tips.push("Your vocabulary looks narrow. That’s fine in itself — but if one word appears more than five times, look for a more precise synonym or paraphrase.");
+    if(paras.length === 1 && words.length > 150) tips.push("One long block. A paragraph break where the thought turns — your reader’s eye (and rhythm) will thank you.");
+    tips.push("Read it aloud at the end. Wherever you stumble or run out of breath, cut or punctuate there.");
+  }
+  $("tipsList").innerHTML = tips.length
+    ? tips.map(t => "<li>" + esc(t) + "</li>").join("")
+    : "<li>Write at least a few sentences for a more personal signal.</li>";
+
+  persistDoc();
+}
+
+function applyReplacement(phrase, replacement){
+  const ed = $("editor");
+  const before = ed.value;
+  ed.value = ed.value.replace(new RegExp(escRe(phrase), "gi"), replacement).replace(/[ ]{2,}/g," ").replace(/ ([,.!?;:])/g,"$1").replace(/\n{3,}/g,"\n\n");
+  if(ed.value !== before){ toast("Replaced: “" + phrase + "” ✓"); analyse(); }
+  ed.focus();
+}
+
+/* ================= AI calls ================= */
+async function callModel(system, user, maxTokens){
+  if(!settings.key){ openSettings(); throw new Error("NOKEY"); }
+  maxTokens = maxTokens || 4000;
+  if(settings.protocol === "anthropic"){
+    const res = await fetch(settings.base.replace(/\/$/,"") + "/messages", {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "x-api-key":settings.key,
+        "anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-access":"true"
+      },
+      body: JSON.stringify({model:settings.model, max_tokens:maxTokens, system:system, messages:[{role:"user",content:user}]})
+    });
+    if(!res.ok) throw new Error("HTTP " + res.status + ": " + (await res.text()).slice(0,300));
+    const data = await res.json();
+    return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
+  }
+  const res = await fetch(settings.base.replace(/\/$/,"") + "/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + settings.key },
+    body: JSON.stringify({
+      model:settings.model, temperature:0.75, max_tokens:maxTokens,
+      messages:[{role:"system",content:system},{role:"user",content:user}]
+    })
+  });
+  if(!res.ok) throw new Error("HTTP " + res.status + ": " + (await res.text()).slice(0,300));
+  const data = await res.json();
+  return ((data.choices && data.choices[0] && data.choices[0].message.content) || "").trim();
+}
+
+function styleProfileText(){
+  if(!sampleText.trim()) return "No personal voice sample was provided; follow the requested tone naturally.";
+  const sents = splitSentences(sampleText).map(s => wordsOf(s).length).filter(n=>n>0);
+  const avg = sents.length ? (sents.reduce((a,b)=>a+b,0)/sents.length).toFixed(1) : "?";
+  return "Voice sample from the same author (imitate its rhythm, sentence length and wording habits, keep its level of formality):\n\"\"\"\n" + sampleText.slice(0,1800) + "\n\"\"\"\nAverage sentence length in the sample: " + avg + " words.";
+}
+
+function buildRewritePrompt(mode, custom){
+  const genre = GENRE_EN[$("genreSel").value] || "text";
+  const tone = $("toneSel").value;
+  const toneTxt = {auto:"match the author's voice sample below if present, otherwise a natural, neutral-warm tone",
+    formal:"formal and polite", neutral:"neutral and factual", friendly:"friendly and warm",
+    personal:"personal and direct, first person where suitable", academic:"academic, precise, cautious claims"}[tone];
+  const modeTxt = {
+    natural:"Rewrite the text so it reads like a specific human wrote it in one sitting: vary sentence length significantly (mix short punchy sentences with longer ones), use concrete verbs, remove every cliché and generic AI phrase, avoid stacked connectors (moreover/furthermore/in addition...), avoid starting consecutive sentences the same way, prefer active voice, keep the author's personality and any contractions/colloquialisms typical of the genre.",
+    decliche:"Rewrite the text removing ALL clichés, formulaic openers/closers and overused AI vocabulary (delve, tapestry, landscape, crucial, pivotal, robust... in whatever language the text is). Replace generic claims with the most concrete phrasing the original supports. Keep every fact, number and name exactly.",
+    rhythm:"Rewrite keeping the wording largely the author's, but restructure the rhythm: merge some short sentences with commas/semicolons, split overloaded ones, insert a short sentence where a paragraph needs emphasis, vary sentence openings. Do not change meaning or tone.",
+    simplify:"Rewrite more simply and clearly: shorter sentences, everyday words, no jargon unless the genre needs it, but do not make it sound childish or dumbed down.",
+    custom:"Follow this instruction from the author: " + custom
+  }[mode];
+  const system = "You are a discreet writing assistant. You rewrite the author's own text. Hard rules: (1) Preserve ALL meaning, facts, numbers, names, quotes — invent NOTHING. (2) Output ONLY the rewritten text, in the SAME LANGUAGE as the input, with no preamble, no commentary, no quotation marks around it. (3) If a concrete personal example would strengthen a generic claim, leave a bracketed placeholder in the target language like [your own example here] instead of inventing one. (4) Genre: " + genre + ". Tone: " + toneTxt + ".";
+  const user = modeTxt + "\n\n" + styleProfileText() + "\n\nAuthor's text:\n\"\"\"\n" + $("editor").value + "\n\"\"\"";
+  return {system, user};
+}
+
+function showResult(textOut, label){
+  const card = $("resultCard");
+  $("resultText").textContent = textOut;
+  const ow = wordsOf($("editor").value).length, nw = wordsOf(textOut).length;
+  $("resultMeta").textContent = label + " · " + settings.model + " · " + ow + " → " + nw + " words";
+  card.classList.add("show");
+  card.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+async function runRewrite(mode, btn){
+  const text = $("editor").value.trim();
+  if(text.length < 20){ toast("Write a few sentences in the editor first.", true); return; }
+  if(!settings.key){ openSettings(); toast("Add your API key in the settings first.", true); return; }
+  const custom = $("customInstr").value.trim();
+  if(mode === "custom" && !custom){ toast("Type a custom instruction too.", true); $("customInstr").focus(); return; }
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Rewriting…";
+  try{
+    const {system, user} = buildRewritePrompt(mode, custom);
+    const out = await callModel(system, user, 4000);
+    if(!out) throw new Error("The model returned an empty response.");
+    showResult(out, "Rewrite suggestion");
+    toast("Done — check the rewrite before accepting it.");
+  }catch(e){
+    if(e.message !== "NOKEY") toast("Error: " + e.message, true);
+  }finally{
+    btn.disabled = false; btn.textContent = orig;
+  }
+}
+
+/* ================= Offline quick clean-up ================= */
+function offlineFix(){
+  const ed = $("editor");
+  let text = ed.value;
+  if(!text.trim()){ toast("There is no text to clean up.", true); return; }
+  const lang = $("langSel").value;
+  const dict = CLICHES[lang] || CLICHES.en;
+  let replaced = 0;
+  dict.forEach(([p,r]) => {
+    if(!r) return;
+    const re = new RegExp(escRe(p), "gi");
+    text = text.replace(re, () => { replaced++; return r; });
+  });
+  (FILLERS[lang] || []).forEach(f => {
+    const re = new RegExp("\\b" + escRe(f) + "\\s*", "gi");
+    text = text.replace(re, () => { replaced++; return ""; });
+  });
+  text = text
+    .replace(/[ ]{2,}/g," ")
+    .replace(/ ([,.!?;:])/g,"$1")
+    .replace(/\n{3,}/g,"\n\n")
+    .trim();
+  ed.value = text;
+  analyse();
+  toast(replaced ? ("Offline clean-up done: " + replaced + " replacement(s)/removal(s).") : "No replaceable cliché found in this language set.");
+}
+
+/* ================= Outline mode ================= */
+async function outlineAI(btn){
+  const notes = $("outlineInput").value.trim();
+  if(notes.length < 15){ toast("Paste a few note points into the outline field.", true); $("outlineInput").focus(); return; }
+  if(!settings.key){ openSettings(); toast("Add your API key in the settings first.", true); return; }
+  const langName = LANG_NAMES[$("langSel").value] || "English";
+  const genre = GENRE_EN[$("genreSel").value] || "text";
+  const title = $("outlineTitle").value.trim() || $("titleInput").value.trim();
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Drafting…";
+  try{
+    const system = "You are a discreet writing assistant helping the author turn THEIR OWN bullet notes into a draft in the language: " + langName + ". Hard rules: (1) Use ONLY the ideas, facts and observations in the notes — invent no facts, statistics, names, dates or citations. (2) Where a personal example or concrete detail would help but is not in the notes, insert a short bracketed placeholder in the target language. (3) Write like a specific human: varied sentence length, concrete verbs, no clichés, no formulaic connectors, no generic AI phrases. (4) Genre: " + genre + ". Use clear paragraphs following the natural order of the notes. (5) Output ONLY the draft text (with a brief title line if one is given), no preamble or commentary.";
+    const user = (title ? "Working title: " + title + "\n\n" : "") + styleProfileText() + "\n\nAuthor's notes:\n\"\"\"\n" + notes + "\n\"\"\"";
+    const out = await callModel(system, user, 4000);
+    if(!out) throw new Error("The model returned an empty response.");
+    switchToWrite();
+    $("editor").value = out;
+    if(title) $("titleInput").value = title;
+    analyse();
+    toast("Draft ready in the editor — fill in the [bracketed] places with your own examples.");
+  }catch(e){
+    if(e.message !== "NOKEY") toast("Error: " + e.message, true);
+  }finally{ btn.disabled = false; btn.textContent = orig; }
+}
+function outlineOffline(){
+  const notes = $("outlineInput").value.trim();
+  if(notes.length < 5){ toast("Paste at least one note point.", true); return; }
+  const points = notes.split(/\n+/).map(l => l.replace(/^[\s\-•*◦·]+/, "").replace(/^\d+[.)]\s*/, "").trim()).filter(Boolean);
+  const title = $("outlineTitle").value.trim() || "Untitled";
+  let out = "# " + title + "\n\n";
+  points.forEach((p,i) => {
+    out += "## " + (i+1) + ". " + p + "\n\n";
+    out += "[Develop this here in your own words — an example, experience or fact about: " + p.toLowerCase() + ".]\n\n";
+  });
+  switchToWrite();
+  $("editor").value = out;
+  $("titleInput").value = title;
+  analyse();
+  toast("Structured outline ready. Write your own sentences under each point.");
+}
+
+/* ================= Sample text ================= */
+const SAMPLE_EN = "In today's fast-paced world, busy people rarely find time to unwind, and that is exactly why public parks matter so much. It is important to note that green spaces play a crucial role in community life. Furthermore, they improve air quality, which boasts numerous benefits for public health. Moreover, parks offer a space where neighbours can delve into conversations and forge connections. When it comes to maintenance, a well-kept park is basically essential, because an neglected lawn quickly loses its charm. In conclusion, parks are a game-changer for any modern city, and it is crucial that we showcase their value. In summary, green spaces are simply something we cannot lose.";
+
+function loadSample(){
+  switchToWrite();
+  $("editor").value = SAMPLE_EN;
+  $("titleInput").value = "Why city parks matter";
+  $("langSel").value = "en";
+  analyse();
+  toast("Sample text loaded — check the analysis and try the quick offline clean-up.");
+}
+
+/* ================= Tabs ================= */
+function switchToWrite(){
+  $("writePanel").classList.remove("hidden");
+  $("outlinePanel").classList.add("hidden");
+  $("tabWrite").classList.add("active");
+  $("tabOutline").classList.remove("active");
+}
+function switchToOutline(){
+  $("writePanel").classList.add("hidden");
+  $("outlinePanel").classList.remove("hidden");
+  $("tabOutline").classList.add("active");
+  $("tabWrite").classList.remove("active");
+  $("outlineInput").focus();
+}
+
+/* ================= Settings ================= */
+function openSettings(){
+  $("presetRow").querySelectorAll(".preset").forEach(b => b.classList.toggle("active", b.dataset.preset === settings.preset));
+  $("apiBase").value = settings.base || "";
+  $("apiModel").value = settings.model || "";
+  $("apiKey").value = settings.key || "";
+  $("connResult").textContent = "";
+  $("settingsModal").classList.add("open");
+}
+function closeSettings(){ $("settingsModal").classList.remove("open"); }
+function readSettingsForm(){
+  settings.base = $("apiBase").value.trim().replace(/\/$/,"");
+  settings.model = $("apiModel").value.trim();
+  settings.key = $("apiKey").value.trim();
+  const p = PRESETS[settings.preset];
+  settings.protocol = (p && p.protocol) || "openai";
+  saveSettings();
+}
+async function testConnection(){
+  readSettingsForm();
+  const out = $("connResult");
+  if(!settings.key){ out.textContent = "Enter an API key to test."; return; }
+  out.textContent = "Testing…";
+  try{
+    const r = await callModel("Reply with the single word: ok", "ok", 10);
+    out.textContent = "✓ Connection works (" + settings.model + "). Reply: " + (r || "(empty)").slice(0,60);
+    toast("Connection OK.");
+  }catch(e){
+    out.textContent = "✗ Error: " + e.message;
+  }
+}
+
+/* ================= DOCX_START (pure-JS .docx writer, no libraries) ================= */
+function makeCrcTable(){
+  const t = new Uint32Array(256);
+  for(let n = 0; n < 256; n++){
+    let c = n;
+    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+}
+const CRC_TABLE = makeCrcTable();
+function crc32(u8){
+  let c = 0xFFFFFFFF;
+  for(let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function strBytes(s){ return new TextEncoder().encode(s); }
+function concatU8(parts){
+  let total = 0;
+  parts.forEach(p => { total += p.length; });
+  const out = new Uint8Array(total);
+  let off = 0;
+  parts.forEach(p => { out.set(p, off); off += p.length; });
+  return out;
+}
+function zipStore(entries){
+  const enc = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = (((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((Math.floor(now.getSeconds()/2)) & 31)) & 0xFFFF;
+  const dosDate = ((((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth()+1) & 15) << 5) | (now.getDate() & 31)) & 0xFFFF;
+  entries.forEach(e => {
+    const name = enc.encode(e.name);
+    const crc = crc32(e.data);
+    const lh = new Uint8Array(30), dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034B50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, dosTime, true);
+    dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, e.data.length, true);
+    dv.setUint32(22, e.data.length, true);
+    dv.setUint16(26, name.length, true);
+    dv.setUint16(28, 0, true);
+    const cd = new Uint8Array(46), cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014B50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, e.data.length, true);
+    cv.setUint32(24, e.data.length, true);
+    cv.setUint16(28, name.length, true);
+    cv.setUint32(42, offset, true);
+    chunks.push(lh, name, e.data);
+    central.push(cd, name);
+    offset += 30 + name.length + e.data.length;
+  });
+  let cdSize = 0;
+  central.forEach(c => { chunks.push(c); cdSize += c.length; });
+  const end = new Uint8Array(22), ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  chunks.push(end);
+  return concatU8(chunks);
+}
+function xmlEsc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+}
+function docxPara(lines, style){
+  const pPr = '<w:pPr><w:pStyle w:val="' + style + '"/><w:spacing w:after="140" w:line="300" w:lineRule="auto"/></w:pPr>';
+  const runs = lines.map(l => '<w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r>').join('<w:r><w:br/></w:r>');
+  return '<w:p>' + pPr + runs + '</w:p>';
+}
+function makeDocxBytes(title, text){
+  const blocks = [];
+  if(title && title.trim()) blocks.push({style:"Title", lines:[title.trim()]});
+  text.split(/\n{2,}/).forEach(b => {
+    const lines = b.split("\n");
+    lines.forEach(line => {
+      const t = line.trim();
+      if(!t) return;
+      if(/^#{1,6}\s+/.test(t)) blocks.push({style:"Heading1", lines:[t.replace(/^#{1,6}\s+/,"")]});
+      else if(blocks.length && blocks[blocks.length-1].style === "Normal" && !/^#{1,6}\s+/.test(blocks[blocks.length-1].lines[0] || "")) blocks[blocks.length-1].lines.push(line);
+      else blocks.push({style:"Normal", lines:[line]});
+    });
+  });
+  const body = blocks.map(b => docxPara(b.lines, b.style)).join("");
+  const documentXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:body>' + body +
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
+    '</w:body></w:document>';
+  const stylesXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="140" w:line="300" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="220"/></w:pPr><w:rPr><w:b/><w:color w:val="6E1A28"/><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="260" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="8A6D1F"/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr></w:style>' +
+    '</w:styles>';
+  const contentTypes =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '</Types>';
+  const rootRels =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '</Relationships>';
+  const docRels =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+  const nowIso = new Date().toISOString();
+  const coreXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">' +
+    '<dc:title>' + xmlEsc(title || "") + '</dc:title><dc:creator>OwnVoice</dc:creator>' +
+    '<dcterms:created xsi:type="http://www.w3.org/2001/XMLSchema#dateTime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' + nowIso + '</dcterms:created>' +
+    '</cp:coreProperties>';
+  return zipStore([
+    {name:"[Content_Types].xml", data:strBytes(contentTypes)},
+    {name:"_rels/.rels", data:strBytes(rootRels)},
+    {name:"word/document.xml", data:strBytes(documentXml)},
+    {name:"word/_rels/document.xml.rels", data:strBytes(docRels)},
+    {name:"word/styles.xml", data:strBytes(stylesXml)},
+    {name:"docProps/core.xml", data:strBytes(coreXml)}
+  ]);
+}
+/* ================= DOCX_END ================= */
+function downloadBlob(blob, filename){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function safeFileName(title){
+  const base = (title || "OwnVoice-text").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-") || "OwnVoice-text";
+  return base;
+}
+function exportDocx(){
+  const title = $("titleInput").value.trim();
+  const body = $("editor").value.trim();
+  if(!body){ toast("There is no text to export yet.", true); return; }
+  try{
+    const bytes = makeDocxBytes(title, body);
+    downloadBlob(new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}), safeFileName(title) + ".docx");
+    toast("Word document exported ✓");
+  }catch(e){
+    toast("Export failed: " + e.message, true);
+  }
+}
+function exportMd(){
+  const title = $("titleInput").value.trim() || "OwnVoice text";
+  const body = "# " + title + "\n\n" + $("editor").value.trim() + "\n";
+  downloadBlob(new Blob([body], {type:"text/markdown;charset=utf-8"}), safeFileName(title) + ".md");
+  toast("Markdown exported ✓");
+}
+
+/* ================= Events ================= */
+document.addEventListener("DOMContentLoaded", () => {
+  let doc = null;
+  try{ doc = JSON.parse(localStorage.getItem("ov_doc") || localStorage.getItem("sh_doc")); }catch(e){}
+  if(doc){
+    $("titleInput").value = doc.title || "";
+    $("editor").value = doc.text || "";
+    if(doc.lang) $("langSel").value = doc.lang;
+    if(doc.genre && GENRE_EN[doc.genre]) $("genreSel").value = doc.genre;
+    else if(doc.genre === "level-hivatalos") $("genreSel").value = "letter-formal";
+    else if(doc.genre === "level-szemelyes") $("genreSel").value = "letter-personal";
+    if(doc.tone) $("toneSel").value = doc.tone;
+    $("outlineTitle").value = doc.outlineTitle || "";
+    $("outlineInput").value = doc.outline || "";
+  }
+  if(sampleText){
+    $("sampleInput").value = sampleText;
+    updateSampleStats();
+  }
+  analyse();
+  if(!$("editor").value.trim()){
+    $("titleInput").value = "Why city parks matter";
+    $("editor").value = SAMPLE_EN;
+    $("langSel").value = "en";
+    analyse();
+  }
+
+  let deb = null;
+  $("editor").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(analyse, 250); });
+  $("titleInput").addEventListener("input", persistDoc);
+  $("langSel").addEventListener("change", analyse);
+  $("genreSel").addEventListener("change", persistDoc);
+  $("toneSel").addEventListener("change", persistDoc);
+  $("outlineInput").addEventListener("input", persistDoc);
+  $("outlineTitle").addEventListener("input", persistDoc);
+
+  $("tabWrite").addEventListener("click", switchToWrite);
+  $("tabOutline").addEventListener("click", switchToOutline);
+
+  $("btnSampleTop").addEventListener("click", loadSample);
+  $("btnRewrite").addEventListener("click", e => runRewrite("natural", e.currentTarget));
+  $("btnDeCliche").addEventListener("click", e => runRewrite("decliche", e.currentTarget));
+  $("btnRhythm").addEventListener("click", e => runRewrite("rhythm", e.currentTarget));
+  $("btnSimplify").addEventListener("click", e => runRewrite("simplify", e.currentTarget));
+  $("btnCustom").addEventListener("click", e => runRewrite("custom", e.currentTarget));
+  $("btnOfflineFix").addEventListener("click", offlineFix);
+  $("btnClear").addEventListener("click", () => {
+    if($("editor").value.trim() && confirm("Clear the editor content?")){ $("editor").value = ""; analyse(); }
+  });
+  $("btnOutlineAI").addEventListener("click", e => outlineAI(e.currentTarget));
+  $("btnOutlineOffline").addEventListener("click", outlineOffline);
+
+  $("btnCopyResult").addEventListener("click", async () => {
+    const t = $("resultText").textContent;
+    try{ await navigator.clipboard.writeText(t); toast("Suggestion copied to the clipboard."); }
+    catch(e){ toast("Copying failed — select the text manually.", true); }
+  });
+  $("btnApplyResult").addEventListener("click", () => {
+    $("editor").value = $("resultText").textContent.trim();
+    $("resultCard").classList.remove("show");
+    analyse();
+    window.scrollTo({top:0, behavior:"smooth"});
+    toast("Rewrite applied to the text.");
+  });
+  $("btnCloseResult").addEventListener("click", () => $("resultCard").classList.remove("show"));
+
+  $("btnExportDocx").addEventListener("click", exportDocx);
+  $("btnExportDocxTop").addEventListener("click", exportDocx);
+  $("btnExportMd").addEventListener("click", exportMd);
+
+  $("btnSaveSample").addEventListener("click", () => {
+    sampleText = $("sampleInput").value;
+    localStorage.setItem("ov_sample", sampleText);
+    updateSampleStats();
+    toast(sampleText.trim() ? "Voice sample saved — AI rewrites will follow it." : "Voice sample cleared.");
+  });
+
+  $("btnSettings").addEventListener("click", openSettings);
+  $("btnCloseSettings").addEventListener("click", closeSettings);
+  $("settingsModal").addEventListener("click", e => { if(e.target === $("settingsModal")) closeSettings(); });
+  $("presetRow").querySelectorAll(".preset").forEach(b => {
+    b.addEventListener("click", () => {
+      $("presetRow").querySelectorAll(".preset").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      settings.preset = b.dataset.preset;
+      const p = PRESETS[settings.preset];
+      if(p.base) $("apiBase").value = p.base;
+      if(p.model) $("apiModel").value = p.model;
+    });
+  });
+  $("btnToggleKey").addEventListener("click", () => {
+    const i = $("apiKey");
+    const show = i.type === "password";
+    i.type = show ? "text" : "password";
+    $("btnToggleKey").textContent = show ? "Hide" : "Show";
+  });
+  $("btnSaveSettings").addEventListener("click", () => {
+    readSettingsForm();
+    closeSettings();
+    toast(settings.key ? "Settings saved. The key stays only in this browser." : "Settings saved (without a key the AI buttons stay inactive).");
+  });
+  $("btnTestConn").addEventListener("click", testConnection);
+  $("btnClearKey").addEventListener("click", () => {
+    settings.key = ""; saveSettings();
+    $("apiKey").value = "";
+    $("connResult").textContent = "Key deleted from this browser.";
+    toast("API key deleted.");
+  });
+});
+
+function updateSampleStats(){
+  const el = $("sampleStats");
+  if(!sampleText.trim()){ el.textContent = "No voice sample yet — rewrites will follow the selected tone."; return; }
+  const sents = splitSentences(sampleText).map(s => wordsOf(s).length).filter(n=>n>0);
+  const avg = sents.length ? Math.round(sents.reduce((a,b)=>a+b,0)/sents.length) : 0;
+  el.textContent = "Voice sample active: " + wordsOf(sampleText).length + " words, average sentence " + avg + " words. AI rewrites will follow this rhythm.";
+}
+</script>
+</body>
+</html>
