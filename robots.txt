@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fan85.github.io/ownvoice/sitemap.xml
